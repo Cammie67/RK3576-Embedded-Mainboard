@@ -1,24 +1,54 @@
-# RK3576 Embedded Mainboard
+# AI Hardware Project: RK3576 Edge AI Mainboard
 
-A personal hardware design project by **Kangyao (Cammie) Lyu**, extending my ASIC board experience into embedded SoC mainboard design. This repository contains the Cadence OrCAD Capture schematic source.
+An **AI hardware project** by **Kangyao (Cammie) Lyu**, focused on the schematic design of an RK3576-based embedded mainboard for edge computing, computer vision and intelligent devices. The design combines an application processor with integrated neural-network acceleration, camera inputs, display outputs, networking and peripheral expansion to provide a hardware foundation for local AI applications.
 
-## Processor and board functions
+## Project overview
 
-The main processor is the **Rockchip RK3576**, combining four Arm Cortex-A72 cores and four Cortex-A53 cores, a Mali-G52 GPU and an integrated NPU. The mainboard design brings together embedded computing, networking and camera/display connectivity.
+The mainboard is built around the **Rockchip RK3576**, which integrates four Arm Cortex-A72 cores, four Cortex-A53 cores, a Mali-G52 GPU and a dedicated NPU. The CPU handles application logic and system tasks, while the NPU provides hardware acceleration for compatible neural-network inference workloads.
 
-- **Power:** 12 V input, buck conversion and RK806S-5 PMIC-based multi-rail power distribution, with clock, reset and power-sequencing circuits.
-- **Memory and storage:** LPDDR4X, eMMC and an SD card interface.
-- **Networking and expansion:** dual Gigabit Ethernet through RTL8211 PHYs and RGMII; PCIe/SATA expansion.
-- **USB and multimedia:** USB 3.0 Type-C/Type-A, USB 2.0 hub expansion, HDMI, MIPI DSI display and MIPI CSI camera interfaces, plus audio connectivity.
+Camera, memory, networking and display circuits are brought together on the same board. This architecture is intended to support a pipeline from image acquisition and local processing to inference-result display or communication with other devices.
 
-## Design focus
+## AI capabilities and intended applications
 
-The schematic work covers the SoC minimum system, component selection, power-tree planning, memory connections and peripheral interfaces. Key PCB design considerations include reference planes, return paths, impedance control and critical-net routing.
+The following are application directions enabled by the processor and interface architecture; they are not claims of deployed or benchmarked applications.
 
-## Files and status
+- **Edge AI vision:** a hardware platform for object detection, image classification and visual inspection, using connected cameras and compatible models deployed through the RK3576 software ecosystem.
+- **Robotics and intelligent equipment:** a potential vision and application-processing board for camera-based perception, object recognition and interaction with peripheral controllers. Real-time motion control would require an appropriate external controller and system integration.
+- **Industrial inspection and monitoring:** camera acquisition, local inference and Ethernet connectivity could support defect-detection prototypes, equipment monitoring and on-site event reporting.
+- **Intelligent cameras and networked vision terminals:** MIPI camera inputs and dual Ethernet provide a basis for image capture, local analysis and network-connected operation.
+- **Interactive smart devices:** HDMI/MIPI display interfaces, USB peripherals and audio connectivity could support visual user interfaces, information terminals and multimodal interaction prototypes.
 
-- [`RK3576_ETH_PCIe_MIPI_USB_MB_v1.0.DSN`](RK3576_ETH_PCIe_MIPI_USB_MB_v1.0.DSN) - schematic source; open with Cadence OrCAD Capture (17.4 used for this project).
+Local inference can reduce dependence on a continuous cloud connection and avoid transmitting every raw input to a remote service. Actual latency, throughput and power consumption depend on model compatibility, software optimisation and board-level validation.
 
-**Current deliverable:** mainboard schematic source. PCB fabrication, assembled-board bring-up, interface performance and NPU application deployment have not been validated within the published project scope. Processor capabilities describe the device, not measured project results.
+## Main hardware functions
+
+| Subsystem | Design content | Functional purpose |
+| --- | --- | --- |
+| Processing | RK3576 CPU, GPU and integrated NPU | Application processing, graphics and neural-network acceleration |
+| Power | 12 V input, buck conversion and RK806S-5 PMIC | Multi-rail power distribution and coordinated startup |
+| Memory and storage | LPDDR4X, eMMC and SD card interface | System memory, boot storage and application/model storage |
+| Camera inputs | MIPI CSI interfaces | Camera connectivity for image acquisition and vision applications |
+| Display outputs | HDMI and MIPI DSI | Image output, user interfaces and visualisation of inference results |
+| Networking | Dual Gigabit Ethernet through RTL8211 PHYs and RGMII | Device connectivity and communication with host systems or network equipment |
+| USB | USB 3.0 Type-C/Type-A and USB 2.0 hub expansion | Peripheral, camera and external-device connectivity |
+| Expansion | PCIe/SATA interface | Peripheral or storage expansion, subject to interface configuration |
+| Audio | Audio codec and microphone/headphone/speaker connections | Audio input and output for interactive-device applications |
+
+## My design work
+
+- Developed the mainboard schematic in **Cadence OrCAD Capture**, covering the processor minimum system, memory, storage, power and peripheral interfaces.
+- Worked through **component selection and interface integration**, including signal connectivity, power-domain compatibility and peripheral support circuits.
+- Planned the **power tree, PMIC supply distribution, clocks, reset and startup sequencing**, considering the dependencies between the processor and connected devices.
+- Considered the relationship between schematic decisions and **PCB implementation requirements**, including decoupling, reference planes, return paths, impedance control and critical-net routing.
+
+## Repository contents and project status
+
+- [RK3576_ETH_PCIe_MIPI_USB_MB_v1.0.DSN](RK3576_ETH_PCIe_MIPI_USB_MB_v1.0.DSN): mainboard schematic source, created using **Cadence OrCAD Capture 17.4**.
+
+The published deliverable is the **mainboard schematic**. Board fabrication, assembled-board bring-up, AI model deployment and performance benchmarking remain outside the validated scope of this repository. Hardware features and potential applications are described separately from measured implementation results.
+
+## Author
+
+**Kangyao (Cammie) Lyu**
 
 [GitHub](https://github.com/Cammie67) | [LinkedIn](https://www.linkedin.com/in/kangyao-lyu-4a0921258/)
